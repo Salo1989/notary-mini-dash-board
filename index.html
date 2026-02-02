@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notary Mini Dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <h1>Notary Mini Dashboard</h1>
+    <p class="sub">Clients + Appointments (front-end practice)</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Create Client</h2>
+      <div class="grid">
+        <label>
+          Full Name
+          <input id="clientName" type="text" placeholder="e.g., David Cohen" />
+        </label>
+        <label>
+          Phone
+          <input id="clientPhone" type="text" placeholder="e.g., 050-123-4567" />
+        </label>
+        <label>
+          Email
+          <input id="clientEmail" type="text" placeholder="e.g., david@email.com" />
+        </label>
+      </div>
+      <button id="btnAddClient">Add Client</button>
+      <p id="clientMsg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Create Appointment</h2>
+      <div class="grid">
+        <label>
+          Client
+          <select id="appointmentClient"></select>
+        </label>
+        <label>
+          Date (YYYY-MM-DD)
+          <input id="appointmentDate" type="text" placeholder="2026-02-10" />
+        </label>
+        <label>
+          Type
+          <select id="appointmentType">
+            <option value="GENERAL_NOTARY">General Notary</option>
+            <option value="LOAN_SIGNING">Loan Signing</option>
+            <option value="REMOTE_ONLINE">Remote Online (RON)</option>
+          </select>
+        </label>
+        <label>
+          Notes
+          <input id="appointmentNotes" type="text" placeholder="Optional notes..." />
+        </label>
+      </div>
+      <button id="btnAddAppointment">Add Appointment</button>
+      <p id="apptMsg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Appointments</h2>
+        <div class="row">
+          <input id="search" type="text" placeholder="Search by client or type..." />
+          <button id="btnExport">Export JSON</button>
+        </div>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentsTable"></tbody>
+      </table>
+
+      <pre id="exportBox" class="export" style="display:none;"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
